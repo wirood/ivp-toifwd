@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ประกันตลอดชีพ 90/10, 90/20, 90/90</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+    :root {
+        --primary: #e86614; 
+        --primary-light: #fff2e8;
+        --text-dark: #333333;
+        --text-grey: #666666;
+        --bg-color: #fcf9f5;
+        --border-color: #e5e5e5;
+    }
+
+    body {
+        font-family: 'Prompt', sans-serif;
+        background-color: var(--bg-color);
+        margin: 0;
+        padding: 0;
+        color: var(--text-dark);
+        padding-bottom: 100px; 
+    }
+
+    .main-banner {
+        max-width: 1100px;
+        margin: 40px auto 10px auto;
+        padding: 0 20px;
+    }
+
+    .main-banner img {
+        width: 100%;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        display: block;
+    }
+
+    .container {
+        max-width: 1100px;
+        margin: 20px auto 40px auto;
+        padding: 0 20px;
+        display: flex;
+        gap: 30px;
+        align-items: stretch; /* ให้กล่องซ้ายขวาสูงเท่ากัน */
+    }
+
+    .left-panel {
+        width: 400px;
+        flex-shrink: 0;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .input-section { padding: 25px; display: flex; flex-direction: column; height: 100%; }
+    .input-section h2 { font-size: 22px; margin: 0 0 20px 0; color: var(--primary); }
+
+    .form-row { display: flex; gap: 15px; margin-bottom: 15px; }
+    .form-group { flex: 1; }
+    .form-group label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 8px; color: var(--text-grey); }
+
+    .gender-select { display: flex; border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; }
+    .gender-btn {
+        flex: 1; padding: 10px; border: none; background: white; cursor: pointer;
+        font-family: 'Prompt'; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 5px; transition: 0.2s;
+    }
+    .gender-btn.active { background: var(--primary-light); color: var(--primary); font-weight: 600; border: 1px solid var(--primary); }
+
+    input[type="number"], input[type="text"] {
+        width: 100%; padding: 10px 15px; border: 1px solid var(--border-color);
+        border-radius: 8px; font-family: 'Prompt'; font-size: 16px; box-sizing: border-box; height: 44px;
+    }
+
+    .sum-insured-box {
+        background: #fafafa; padding: 15px; border-radius: 8px; margin-bottom: 15px; border: 1px solid var(--border-color);
+    }
+    .sum-insured-box label { font-weight: 600; color: var(--text-dark); margin-bottom: 10px; display: block; }
+    
+    .quick-sum-btns { display: flex; gap: 8px; margin-top: 10px; }
+    .quick-sum-btns button {
+        flex: 1; padding: 6px; font-size: 13px; font-family: 'Prompt'; background: white;
+        border: 1px solid var(--border-color); border-radius: 6px; cursor: pointer;
+    }
+    .quick-sum-btns button:hover { background: var(--primary-light); color: var(--primary); border-color: var(--primary); }
+    
+    input[type=range] {
+        width: 100%; margin-top: 15px; accent-color: var(--primary); cursor: pointer;
+    }
+
+    .discount-badge {
+        font-size: 12px; background: #d4edda; color: #155724; padding: 4px 8px; border-radius: 4px;
+        display: inline-block; margin-top: 8px; font-weight: 500;
+    }
+
+    /* กล่อง Requirements และตัวแทนถูกดันลงล่างสุดอัตโนมัติด้วย flex-grow */
+    .requirements { 
+        margin-top: auto; 
+        border: 1px dashed var(--border-color); 
+        border-radius: 12px; 
+        padding: 20px; 
+        background-color: #fafafa; 
+    }
+    .requirements h3 { font-size: 16px; display: flex; align-items: center; gap: 8px; color: var(--primary); margin: 0 0 15px 0; }
+    .req-list { list-style: none; padding: 0; margin: 0 0 15px 0; font-size: 14px; color: var(--text-grey); }
+    .req-list li { margin-bottom: 8px; display: flex; gap: 10px; align-items: flex-start; }
+    .req-list i { margin-top: 3px; color: #999; }
+
+    .agent-photo-container {
+        width: 120px; height: 140px; margin: 0 auto 10px auto; overflow: hidden; 
+        background: transparent; display: flex; align-items: center; justify-content: center; border-radius: 8px;
+    }
+    .agent-photo-img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+
+    /* --- RIGHT PANEL --- */
+    .right-panel { 
+        flex: 1; 
+        display: flex;
+        flex-direction: column;
+    }
+    
+    /* --- กราฟิกผลประโยชน์ (ย่อขนาดและดีไซน์ใหม่) --- */
+    .benefits-graphic {
+        background: white;
+        border-radius: 12px;
+        padding: 15px 20px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        margin-bottom: 20px;
+    }
+    .bg-title {
+        color: var(--primary);
+        font-size: 18px;
+        margin: 0 0 15px 0;
+        font-weight: 600;
+    }
+    .bg-row {
+        display: flex;
+        align-items: stretch;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+    .bg-label {
+        background: var(--primary);
+        color: white;
+        padding: 10px;
+        font-weight: 600;
+        width: 130px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        flex-shrink: 0;
+        font-size: 14px;
+    }
+    .bg-content {
+        background: var(--primary-light);
+        padding: 10px 15px;
+        flex: 1;
+        display: flex;
+        align-items: center;
+        font-size: 13px;
+        line-height: 1.4;
+    }
+    .dynamic-sum-text {
+        font-size: 18px;
+        font-weight: 700;
+    }
+
+    /* --- ส่วนของ Timeline ใหม่ --- */
+    .timeline-wrapper {
+        margin: 10px 0;
+        padding: 10px 10px 10px 140px; /* เว้นระยะจากด้านซ้ายให้ตรงกับ bg-label */
+    }
+    .timeline-scale {
+        display: flex;
+        position: relative;
+        margin-bottom: 8px;
+        padding-bottom: 8px;
+        border-bottom: 2px dashed #ddd;
+        color: var(--text-grey);
+        font-size: 12px;
+    }
+    .scale-point {
+        position: absolute;
+        top: 15px; /* ดันตัวหนังสือลงมาใต้เส้นประ */
+        transform: translateX(-50%);
+        white-space: nowrap;
+    }
+    /* จุดตำแหน่งบนเส้น (Circles) */
+    .timeline-scale::before {
+        content: ''; position: absolute; left: 0; bottom: -6px; width: 10px; height: 10px; border-radius: 50%; background: #ccc;
+    }
+    .dot-10 { position: absolute; left: 25%; bottom: -6px; width: 10px; height: 10px; border-radius: 50%; background: #ccc; }
+    .dot-20 { position: absolute; left: 45%; bottom: -6px; width: 10px; height: 10px; border-radius: 50%; background: #ccc; }
+    .dot-90 { position: absolute; left: 100%; bottom: -6px; width: 10px; height: 10px; border-radius: 50%; background: var(--primary); transform: translateX(-50%); }
+
+    .tl-bar {
+        height: 24px;
+        margin-bottom: 6px;
+        border-radius: 0 4px 4px 0;
+        display: flex;
+        align-items: center;
+        padding: 0 10px;
+        font-size: 12px;
+        color: var(--text-dark);
+        font-weight: 500;
+        position: relative;
+    }
+    .tl-bar::before {
+        content: ''; position: absolute; left: -10px; top: 0; bottom: 0; width: 10px;
+    }
+    /* กำหนดความกว้างแถบให้สอดคล้องกับสเกล */
+    .bar-10 { background: #ffe4a0; width: 25%; }
+    .bar-10::before { background: #ffe4a0; }
+    
+    .bar-20 { background: #96cdb4; width: 45%; color: #0a4f32;}
+    .bar-20::before { background: #96cdb4; }
+    
+    .bar-90 { background: #8ec3db; width: 100%; color: #0e4c69;}
+    .bar-90::before { background: #8ec3db; }
+
+    /* --- ถุงเงินส้ม (Return Badge) --- */
+    .return-badge {
+        background: linear-gradient(135deg, #ff9a44, var(--primary));
+        color: white;
+        border-radius: 50%;
+        width: 110px;
+        height: 110px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        box-shadow: 0 4px 10px rgba(232, 102, 20, 0.3);
+        border: 3px solid #fff;
+        flex-shrink: 0;
+    }
+    .return-badge i { font-size: 30px; margin-bottom: 2px; }
+    .return-badge .badge-val { color: #fff; font-size: 15px; margin: 0; line-height: 1.1;}
+
+    @media (max-width: 800px) {
+        .bg-row { flex-direction: column; border-radius: 0; }
+        .bg-label { width: 100%; padding: 8px; border-radius: 8px 8px 0 0; }
+        .bg-content { border-radius: 0 0 8px 8px; }
+        .timeline-wrapper { padding-left: 10px; margin-top: 25px;}
+        .tl-bar { width: 100% !important; border-radius: 4px;}
+        .tl-bar::before { display: none; }
+    }
+    
+    /* ชุดเลือกแผน (จัดชิดขอบล่างเสมอ) */
+    .plans-wrapper {
+        margin-top: auto; /* ดันกล่องลงไปชิดด้านล่าง */
+    }
+
+    .header-right { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+    .header-right h2 { font-size: 20px; margin: 0; color: var(--primary); }
+
+    .plan-card {
+        background: white; border: 2px solid transparent; border-radius: 12px; padding: 15px 20px; margin-bottom: 15px;
+        cursor: pointer; transition: 0.3s; box-shadow: 0 2px 10px rgba(0,0,0,0.03); position: relative;
+    }
+    .plan-card:last-child { margin-bottom: 0; } /* นำ margin-bottom ตัวสุดท้ายออกเพื่อให้พอดีเป๊ะ */
+    .plan-card.active { border-color: var(--primary); box-shadow: 0 4px 15px rgba(232, 102, 20, 0.15); }
+    .plan-card.disabled { opacity: 0.5; cursor: not-allowed; filter: grayscale(100%); }
+
+    .plan-header { display: flex; justify-content: space-between; align-items: center; }
+    .plan-title h3 { margin: 0; font-size: 18px; color: var(--text-dark); }
+    .plan-title p { margin: 4px 0 0 0; font-size: 13px; color: var(--text-grey); background: var(--bg-color); padding: 4px 8px; border-radius: 4px; display: inline-block;}
+
+    .plan-price-display { text-align: right; }
+    .price-label { font-size: 13px; color: var(--text-grey); margin-bottom: 2px;}
+    .price-amount { font-size: 24px; font-weight: 700; color: var(--text-dark); }
+    .price-unit { font-size: 14px; font-weight: 400; }
+
+    .plan-details { margin-top: 15px; border-top: 1px dashed var(--border-color); padding-top: 15px; display: none; }
+    .plan-card.active .plan-details { display: block; }
+    
+    .detail-row { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 10px; color: var(--text-grey); }
+    .detail-val { font-weight: 600; color: var(--text-dark); text-align: right; max-width: 60%; }
+
+    .btn-buy {
+        width: 100%; 
+        background: #06C755; 
+        color: white; 
+        border: none; 
+        padding: 12px; 
+        font-size: 15px;
+        font-family: 'Prompt'; 
+        border-radius: 8px; 
+        cursor: pointer; 
+        font-weight: 600; 
+        margin-top: 10px; 
+        transition: 0.2s;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+    }
+    .btn-buy:hover { background: #05a044; }
+
+    .select-text { text-align: center; color: var(--primary); font-size: 13px; font-weight: 500; margin-top: 12px; display: block; }
+    .plan-card.active .select-text { display: none; }
+
+    .error-msg { color: red; font-size: 13px; margin-top: 5px; display: none; font-weight: 500; }
+
+    /* --- STICKY BOTTOM BAR --- */
+    .sticky-bar {
+        position: fixed; bottom: 0; left: 0; width: 100%; background: white; box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+        padding: 15px 0; transform: translateY(100%); transition: transform 0.4s ease-in-out; z-index: 1000; border-top: 2px solid var(--primary);
+    }
+    .sticky-bar.show { transform: translateY(0); }
+    .sticky-content { max-width: 1100px; margin: auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; }
+    .sticky-left { display: flex; align-items: center; gap: 15px; }
+    .sticky-avatar {
+        width: 48px; height: 48px; border-radius: 50%; background: var(--primary-light); display: flex;
+        align-items: center; justify-content: center; overflow: hidden; border: 2px solid white; box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .sticky-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .sticky-info h4 { margin: 0; font-size: 18px; }
+    .sticky-info p { margin: 0; font-size: 14px; color: var(--text-grey); }
+    .sticky-right { display: flex; align-items: center; gap: 20px; }
+    
+    .sticky-price { font-size: 28px; font-weight: bold; }
+    
+    .sticky-btn { 
+        background: var(--primary); 
+        color: white; 
+        padding: 12px 30px; 
+        border-radius: 8px; 
+        text-decoration: none; 
+        font-weight: 600;
+        transition: 0.2s;
+    }
+    .sticky-btn:hover { background: #cf5a10; }
+
+    @media (max-width: 800px) {
+        .container { flex-direction: column; }
+        .left-panel { width: 100%; }
+        .sticky-right { gap: 10px; flex-direction: column; align-items: flex-end;}
+        .sticky-price { font-size: 20px; }
+    }
+</style>
+</head>
+<body>
+
+<div class="main-banner">
+    <img src="image.png" alt="รายละเอียด FWD Big 3" onerror="this.src='https://via.placeholder.com/1100x400/e86614/fff.png?text=FWD+Big+3+Details';">
+</div>
+
+<div class="container">
+    
+    <div class="left-panel">
+        <div class="input-section">
+            <h2>คำนวณเบี้ยประกันตลอดชีพ</h2>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label>เพศ</label>
+                    <div class="gender-select">
+                        <button class="gender-btn active" id="btn-male" onclick="setGender('male')">👨 ชาย</button>
+                        <button class="gender-btn" id="btn-female" onclick="setGender('female')">👩 หญิง</button>
+                    </div>
+                </div>
+                <div class="form-group" style="flex: 0.6;">
+                    <label>อายุ (ปี)</label>
+                    <input type="number" id="age-input" value="30" oninput="calculate()">
+                    <div style="font-size: 11px; color: #888; margin-top: 4px;">*ใส่ 0 หากอายุต่ำกว่า 1 ปี</div>
+                </div>
+            </div>
+
+            <div class="sum-insured-box">
+                <label>ทุนประกันชีวิต (บาท)</label>
+                <input type="text" id="sum-display-input" value="1,000,000" onchange="handleSumManualInput(this.value)">
+                
+                <input type="range" id="sum-slider" min="200000" max="5000000" step="100000" value="1000000" oninput="handleSlider(this.value)">
+                
+                <div class="quick-sum-btns">
+                    <button onclick="setSum(200000)">200K</button>
+                    <button onclick="setSum(500000)">500K</button>
+                    <button onclick="setSum(1000000)">1M</button>
+                    <button onclick="setSum(2000000)">2M</button>
+                </div>
+                
+                <div id="discount-note" class="discount-badge" style="display: none;">
+                    <i class="fa-solid fa-tag"></i> รับส่วนลดเบี้ยประกัน 1 บาท ต่อทุน 1,000 บาท แล้ว!
+                </div>
+                <div id="sum-error" class="error-msg"></div>
+            </div>
+
+            <div style="background: #e6f7ef; padding: 15px; border-radius: 8px; display: flex; align-items: center; gap: 10px; cursor: pointer; margin-bottom: 20px;" onclick="sendToLine()">
+                <img src="image_53cdba.png" alt="LINE OA" style="width: 28px; border-radius: 6px;">
+                <div>
+                    <div style="font-weight: 600; font-size: 14px;">บันทึกแบบประกันนี้ไปยัง LINE</div>
+                    <div style="font-size: 12px; color: #555;">กลับมาซื้อหรือสอบถามต่อง่าย ไม่ต้องเริ่มใหม่</div>
+                </div>
+            </div>
+
+            <div class="requirements">
+                <h3><i class="fa-solid fa-shield-halved"></i> จุดเด่นแผนตลอดชีพ</h3>
+                <ul class="req-list">
+                    <li><i class="fa-solid fa-check"></i> คุ้มครองชีวิตยาวนานถึงอายุ 90 ปี</li>
+                    <li><i class="fa-solid fa-check"></i> รับเงินก้อน 100% ของทุนเมื่อครบสัญญา</li>
+                    <li><i class="fa-solid fa-check"></i> ลดหย่อนภาษีได้สูงสุด 100,000 บาท</li>
+                </ul>
+                
+                <div style="margin-top: 20px; font-size: 13px; color: #555; text-align: center; border-top: 1px dashed #ddd; padding-top: 15px;">
+                    <div class="agent-photo-container">
+                        <img src="agent.jpg" alt="รูปตัวแทน นฤมล คำใบ" class="agent-photo-img" onerror="this.src='https://via.placeholder.com/120x140/e86614/fff.png?text=Agent';">
+                    </div>
+                    <p style="margin: 5px 0 0 0; font-weight: 500; color: #333;">ดูแลโดย: นฤมล คำใบ (ใบอนุญาต 6901010926)</p>
+                    <p style="margin: 5px 0 0 0;"><i class="fa fa-phone" style="color: #e86614; margin-right: 5px;"></i>โทร: <strong>086-901-7235</strong></p>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <div class="right-panel">
+        
+        <div class="benefits-graphic">
+            <h2 class="bg-title">ผลประโยชน์และความคุ้มครอง</h2>
+            
+            <div class="bg-row">
+                <div class="bg-label">ความคุ้มครองชีวิต</div>
+                <div class="bg-content">
+                    <span>
+                        <span class="dynamic-sum-text" style="color: var(--primary);">1,000,000</span> <strong>บาท</strong><br>
+                        <span style="font-size: 12px; color: var(--text-grey);">หรือเบี้ยประกันภัยที่ชำระมาแล้วทั้งหมด แล้วแต่จำนวนใดมากกว่า</span>
+                    </span>
+                </div>
+            </div>
+
+            <div class="timeline-wrapper">
+                <div class="timeline-scale">
+                    <span class="scale-point" style="left: 0;">ปีที่ 1</span>
+                    <div class="dot-10"></div><span class="scale-point" style="left: 25%;">ปีที่ 10</span>
+                    <div class="dot-20"></div><span class="scale-point" style="left: 45%;">ปีที่ 20</span>
+                    <span class="scale-point" style="left: 70%; color: #ccc;">......</span>
+                    <div class="dot-90"></div><span class="scale-point" style="left: 100%; color: var(--primary); font-weight: 600;">อายุ 90 ปี</span>
+                </div>
+                
+                <div style="margin-top: 30px;">
+                    <div class="tl-bar bar-10">ชำระเบี้ย 10 ปี</div>
+                    <div class="tl-bar bar-20">ชำระเบี้ย 20 ปี</div>
+                    <div class="tl-bar bar-90">ชำระเบี้ยถึงอายุ 90 ปี</div>
+                </div>
+            </div>
+
+            <div class="bg-row" style="margin-top: 10px;">
+                <div class="bg-label">เงินคืน</div>
+                <div class="bg-content" style="background: transparent; border: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; padding: 10px 15px;">
+                    <div>
+                        <strong style="color: var(--text-dark); display: block;">เงินก้อนเมื่อครบสัญญา</strong>
+                        <span style="color: var(--text-grey); font-size: 12px;">(อยู่ครบอายุ 90 ปี)</span>
+                    </div>
+                    <div class="return-badge">
+                        <i class="fa-solid fa-sack-dollar"></i>
+                        <span style="font-size: 10px; font-weight: normal;">รับเงิน</span>
+                        <div class="dynamic-sum-text badge-val" style="font-size: 17px;">1,000,000</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="plans-wrapper">
+            <div class="header-right">
+                <h2>เลือกแผนที่เหมาะกับคุณ</h2>
+            </div>
+
+            <div class="plan-card" id="card-9010" onclick="selectPlan('90/10')">
+                <div class="plan-header">
+                    <div class="plan-title">
+                        <h3>ตลอดชีพ 90/10</h3>
+                        <p>ส่งเบี้ยสั้น 10 ปี คุ้มครองยาว</p>
+                    </div>
+                    <div class="plan-price-display">
+                        <div class="price-label">เบี้ยประกันต่อปี</div>
+                        <span class="price-amount" id="price-9010">-</span> <span class="price-unit">บาท</span>
+                    </div>
+                </div>
+                <div class="plan-details">
+                    <div class="detail-row"><span>ระยะเวลาชำระเบี้ย</span><span class="detail-val">10 ปี</span></div>
+                    <div class="detail-row"><span>ระยะเวลาคุ้มครอง</span><span class="detail-val">ถึงอายุ 90 ปี</span></div>
+                    <div class="detail-row"><span>ความคุ้มครองชีวิต</span><span class="detail-val">100% ของทุนประกัน หรือเบี้ยที่จ่ายมาแล้ว</span></div>
+                    <button class="btn-buy" onclick="actionBuy(event, '90/10')">
+                        <img src="image_53cdba.png" alt="LINE OA" style="width: 20px; border-radius: 4px;"> สนใจแผนนี้ (ส่ง LINE)
+                    </button>
+                </div>
+                <span class="select-text" id="sel-9010">คลิกเพื่อดูรายละเอียด</span>
+            </div>
+
+            <div class="plan-card active" id="card-9020" onclick="selectPlan('90/20')">
+                <div class="popular-badge" style="position: absolute; top: -10px; right: 20px; background: #FF3B30; color: white; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; box-shadow: 0 2px 5px rgba(255,59,48,0.3);">ยอดนิยม</div>
+                <div class="plan-header">
+                    <div class="plan-title">
+                        <h3>ตลอดชีพ 90/20</h3>
+                        <p>ชำระเบี้ยสบายๆ 20 ปี</p>
+                    </div>
+                    <div class="plan-price-display">
+                        <div class="price-label">เบี้ยประกันต่อปี</div>
+                        <span class="price-amount" id="price-9020">-</span> <span class="price-unit">บาท</span>
+                    </div>
+                </div>
+                <div class="plan-details">
+                    <div class="detail-row"><span>ระยะเวลาชำระเบี้ย</span><span class="detail-val">20 ปี</span></div>
+                    <div class="detail-row"><span>ระยะเวลาคุ้มครอง</span><span class="detail-val">ถึงอายุ 90 ปี</span></div>
+                    <div class="detail-row"><span>ความคุ้มครองชีวิต</span><span class="detail-val">100% ของทุนประกัน หรือเบี้ยที่จ่ายมาแล้ว</span></div>
+                    <button class="btn-buy" onclick="actionBuy(event, '90/20')">
+                        <img src="image_53cdba.png" alt="LINE OA" style="width: 20px; border-radius: 4px;"> สนใจแผนนี้ (ส่ง LINE)
+                    </button>
+                </div>
+                <span class="select-text" id="sel-9020">คลิกเพื่อดูรายละเอียด</span>
+            </div>
+
+            <div class="plan-card" id="card-9090" onclick="selectPlan('90/90')">
+                <div class="plan-header">
+                    <div class="plan-title">
+                        <h3>ตลอดชีพ 90/90</h3>
+                        <p>เบี้ยถูกที่สุด คุ้มครองคุ้มค่า</p>
+                    </div>
+                    <div class="plan-price-display">
+                        <div class="price-label">เบี้ยประกันต่อปี</div>
+                        <span class="price-amount" id="price-9090">-</span> <span class="price-unit">บาท</span>
+                    </div>
+                </div>
+                <div class="plan-details">
+                    <div class="detail-row"><span>ระยะเวลาชำระเบี้ย</span><span class="detail-val">ถึงอายุ 90 ปี</span></div>
+                    <div class="detail-row"><span>ระยะเวลาคุ้มครอง</span><span class="detail-val">ถึงอายุ 90 ปี</span></div>
+                    <div class="detail-row"><span>ความคุ้มครองชีวิต</span><span class="detail-val">100% ของทุนประกัน หรือเบี้ยที่จ่ายมาแล้ว</span></div>
+                    <button class="btn-buy" onclick="actionBuy(event, '90/90')">
+                        <img src="image_53cdba.png" alt="LINE OA" style="width: 20px; border-radius: 4px;"> สนใจแผนนี้ (ส่ง LINE)
+                    </button>
+                </div>
+                <span class="select-text" id="sel-9090">คลิกเพื่อดูรายละเอียด</span>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div class="sticky-bar" id="sticky-bar">
+    <div class="sticky-content">
+        <div class="sticky-left">
+            <div class="sticky-avatar">
+                <img id="sticky-avatar-img" src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Avatar">
+            </div>
+            <div class="sticky-info">
+                <h4>ตลอดชีพ <span id="sticky-plan-name" style="color: var(--primary);">90/20</span></h4>
+                <p><span id="sticky-gender-text">ชาย</span>, <span id="sticky-age-text">30</span> ปี | ทุน <span id="sticky-sum-text">1M</span></p>
+            </div>
+        </div>
+        <div class="sticky-right">
+            <div class="sticky-price"><span id="sticky-price-amount">0</span> <span style="font-size: 16px; font-weight: 400;">บาท/ปี</span></div>
+            <a href="javascript:void(0)" class="sticky-btn" onclick="sendToLine()">ส่งข้อมูล</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ฐานข้อมูลเบี้ยประกัน
+    const rates = {
+        "90/10": {
+            0:{m:19.90, f:16.20}, 1:{m:20.50, f:16.50}, 2:{m:20.90, f:16.80}, 3:{m:21.50, f:17.20}, 4:{m:21.90, f:17.50}, 5:{m:22.30, f:17.80},
+            20:{m:33.80, f:27.60}, 21:{m:34.40, f:28.20}, 22:{m:35.30, f:28.60}, 23:{m:36.30, f:29.20}, 24:{m:37.30, f:29.60},
+            25:{m:38.30, f:30.10}, 26:{m:39.10, f:30.70}, 27:{m:39.70, f:31.40}, 28:{m:40.50, f:31.90}, 29:{m:41.30, f:32.60},
+            30:{m:42.20, f:33.10}, 31:{m:42.90, f:33.70}, 32:{m:43.60, f:34.20}, 33:{m:44.60, f:35.00}, 34:{m:45.40, f:35.80},
+            35:{m:46.60, f:36.70}, 36:{m:47.70, f:37.70}, 37:{m:49.10, f:38.90}, 38:{m:50.50, f:40.30}, 39:{m:52.00, f:41.80},
+            40:{m:53.70, f:43.50}, 41:{m:55.40, f:44.90}, 42:{m:57.10, f:46.30}, 43:{m:58.90, f:47.70}, 44:{m:60.60, f:49.20},
+            45:{m:62.20, f:50.60}, 46:{m:63.70, f:52.40}, 47:{m:65.30, f:54.00}, 48:{m:66.90, f:55.80}, 49:{m:68.60, f:57.50},
+            50:{m:70.40, f:59.20}, 51:{m:72.20, f:61.60}, 52:{m:74.10, f:63.90}, 53:{m:76.00, f:66.30}, 54:{m:78.10, f:68.60},
+            55:{m:80.20, f:70.80}, 56:{m:82.40, f:73.40}, 57:{m:84.70, f:75.50}, 58:{m:87.10, f:77.70}, 59:{m:89.70, f:80.00},
+            60:{m:92.30, f:82.40}, 61:{m:95.10, f:84.90}, 62:{m:98.10, f:87.60}, 63:{m:101.20, f:90.20}, 64:{m:103.50, f:91.20},
+            65:{m:104.10, f:92.20} 
+        },
+        "90/20": {
+            0:{m:11.40, f:9.20}, 1:{m:11.70, f:9.40}, 2:{m:11.90, f:9.60}, 3:{m:12.10, f:9.80}, 4:{m:12.40, f:10.00}, 5:{m:12.70, f:10.20},
+            20:{m:18.70, f:14.90}, 21:{m:19.30, f:15.30}, 22:{m:19.80, f:15.70}, 23:{m:20.40, f:16.10}, 24:{m:20.40, f:16.50},
+            25:{m:20.90, f:17.10}, 26:{m:21.50, f:17.50}, 27:{m:22.00, f:17.80}, 28:{m:22.60, f:18.30}, 29:{m:23.10, f:18.80},
+            30:{m:23.70, f:19.40}, 31:{m:24.20, f:19.90}, 32:{m:24.80, f:20.60}, 33:{m:25.30, f:21.10}, 34:{m:25.90, f:21.80},
+            35:{m:26.40, f:22.30}, 36:{m:27.50, f:23.10}, 37:{m:28.10, f:23.80}, 38:{m:28.60, f:24.50}, 39:{m:29.20, f:25.20},
+            40:{m:30.00, f:26.00}, 41:{m:30.80, f:26.70}, 42:{m:31.90, f:27.30}, 43:{m:33.00, f:28.40}, 44:{m:34.10, f:29.20},
+            45:{m:34.70, f:30.00}, 46:{m:35.80, f:30.80}, 47:{m:36.90, f:31.90}, 48:{m:38.00, f:32.80}, 49:{m:39.10, f:33.90},
+            50:{m:40.20, f:34.90}, 51:{m:41.30, f:35.90}, 52:{m:42.90, f:37.40}, 53:{m:44.00, f:38.40}, 54:{m:46.20, f:40.20},
+            55:{m:47.30, f:41.80}, 56:{m:49.50, f:43.50}, 57:{m:51.70, f:45.10}, 58:{m:53.40, f:46.80}, 59:{m:55.00, f:48.40},
+            60:{m:57.20, f:50.10}, 61:{m:59.40, f:51.70}, 62:{m:62.20, f:53.90}, 63:{m:64.40, f:55.60}, 64:{m:67.10, f:57.80},
+            65:{m:69.90, f:60.00}
+        },
+        "90/90": {
+            20:{m:12.80, f:10.00}, 21:{m:13.00, f:10.20}, 22:{m:13.30, f:10.60}, 23:{m:13.60, f:10.80}, 24:{m:14.00, f:11.10},
+            25:{m:14.30, f:11.40}, 26:{m:14.60, f:11.70}, 27:{m:15.10, f:12.10}, 28:{m:15.50, f:12.40}, 29:{m:16.00, f:12.90},
+            30:{m:16.50, f:13.20}, 31:{m:16.90, f:13.60}, 32:{m:17.40, f:14.10}, 33:{m:17.90, f:14.50}, 34:{m:18.50, f:15.10},
+            35:{m:19.10, f:15.60}, 36:{m:19.80, f:16.20}, 37:{m:20.40, f:16.80}, 38:{m:21.10, f:17.50}, 39:{m:21.80, f:18.20},
+            40:{m:22.60, f:18.80}, 41:{m:23.40, f:19.50}, 42:{m:24.20, f:20.20}, 43:{m:25.10, f:20.90}, 44:{m:26.10, f:21.70},
+            45:{m:27.10, f:22.50}, 46:{m:28.20, f:23.40}, 47:{m:29.30, f:24.40}, 48:{m:30.50, f:25.30}, 49:{m:31.80, f:26.40},
+            50:{m:33.10, f:27.50}, 51:{m:34.60, f:28.70}, 52:{m:36.10, f:30.00}, 53:{m:37.80, f:31.40}, 54:{m:39.50, f:32.90},
+            55:{m:41.40, f:34.50}, 56:{m:43.40, f:36.20}, 57:{m:45.40, f:38.00}, 58:{m:47.50, f:40.00}, 59:{m:49.70, f:42.10},
+            60:{m:52.00, f:44.10}, 61:{m:54.60, f:46.20}, 62:{m:57.10, f:48.50}, 63:{m:59.80, f:50.80}, 64:{m:62.80, f:53.40},
+            65:{m:65.90, f:56.00}
+        }
+    };
+
+    let currentGender = 'male';
+    let currentPlan = '90/20';
+    let sumInsured = 1000000;
+
+    function formatNumber(num) { return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+    function parseNumber(str) { return parseInt(str.replace(/,/g, '')) || 0; }
+
+    function formatSumShort(num) {
+        if(num >= 1000000) return (num/1000000) + 'M';
+        if(num >= 1000) return (num/1000) + 'K';
+        return num;
+    }
+
+    function setGender(gender) {
+        currentGender = gender;
+        document.getElementById('btn-male').classList.remove('active');
+        document.getElementById('btn-female').classList.remove('active');
+        document.getElementById(`btn-${gender}`).classList.add('active');
+        document.getElementById('sticky-gender-text').innerText = (gender === 'male') ? 'ชาย' : 'หญิง';
+        
+        let avatarImg = document.getElementById('sticky-avatar-img');
+        avatarImg.src = (gender === 'male') ? 'https://cdn-icons-png.flaticon.com/512/3135/3135715.png' : 'https://cdn-icons-png.flaticon.com/512/3135/3135789.png';
+        calculate();
+    }
+
+    function selectPlan(planKey) {
+        if(document.getElementById(`card-${planKey.replace('/','')}`).classList.contains('disabled')) return;
+        currentPlan = planKey;
+        ['9010','9020','9090'].forEach(id => document.getElementById(`card-${id}`).classList.remove('active'));
+        document.getElementById(`card-${planKey.replace('/','')}`).classList.add('active');
+        document.getElementById('sticky-plan-name').innerText = currentPlan;
+        calculate();
+    }
+
+    function handleSlider(val) {
+        sumInsured = parseInt(val);
+        document.getElementById('sum-display-input').value = formatNumber(sumInsured);
+        calculate();
+    }
+
+    function handleSumManualInput(val) {
+        let num = parseNumber(val);
+        setSum(num);
+    }
+
+    function setSum(val) {
+        sumInsured = val;
+        document.getElementById('sum-slider').value = val;
+        document.getElementById('sum-display-input').value = formatNumber(sumInsured);
+        calculate();
+    }
+
+    function getFallbackRate(plan, age, gender) {
+        let gKey = (gender === 'male') ? 'm' : 'f'; 
+
+        if(rates[plan][age]) return rates[plan][age][gKey];
+        
+        let closestAge = Object.keys(rates[plan]).reduce((a, b) => Math.abs(b - age) < Math.abs(a - age) ? b : a);
+        return rates[plan][closestAge][gKey];
+    }
+
+    function calculate() {
+        let age = parseInt(document.getElementById('age-input').value) || 0;
+        document.getElementById('sticky-age-text').innerText = age;
+        document.getElementById('sticky-sum-text').innerText = formatSumShort(sumInsured);
+
+        let minSum = (age <= 5) ? 300000 : 200000;
+        let sumError = document.getElementById('sum-error');
+        
+        if (sumInsured < minSum) {
+            sumError.innerText = `*อายุ ${age} ปี ทุนประกันขั้นต่ำคือ ${formatNumber(minSum)} บาท`;
+            sumError.style.display = 'block';
+        } else {
+            sumError.style.display = 'none';
+        }
+
+        let discountNote = document.getElementById('discount-note');
+        let discountVal = 0;
+        if (sumInsured >= 500000) {
+            discountNote.style.display = 'inline-block';
+            discountVal = 1; 
+        } else {
+            discountNote.style.display = 'none';
+        }
+
+        let stickyPrice = 0;
+
+        // อัปเดตตัวเลขทุนประกันในตารางกราฟิกแบบเรียลไทม์
+        document.querySelectorAll('.dynamic-sum-text').forEach(el => {
+            el.innerText = formatNumber(sumInsured);
+        });
+
+        ['90/10', '90/20', '90/90'].forEach(plan => {
+            let cardId = `card-${plan.replace('/','')}`;
+            let priceId = `price-${plan.replace('/','')}`;
+            let selId = `sel-${plan.replace('/','')}`;
+            let cardObj = document.getElementById(cardId);
+
+            let isAgeValid = true;
+            if(plan === '90/10' && age > 70) isAgeValid = false;
+            if(plan === '90/20' && age > 65) isAgeValid = false;
+            if(plan === '90/90' && (age < 20 || age > 65)) isAgeValid = false;
+
+            if(!isAgeValid || sumInsured < minSum) {
+                cardObj.classList.add('disabled');
+                document.getElementById(priceId).innerText = "ไม่รองรับ";
+                document.getElementById(selId).innerText = "ไม่อยู่ในเงื่อนไขอายุ/ทุน";
+            } else {
+                cardObj.classList.remove('disabled');
+                document.getElementById(selId).innerText = "คลิกเพื่อดูรายละเอียด";
+
+                let baseRate = getFallbackRate(plan, age, currentGender);
+                let finalRate = baseRate - discountVal;
+                let premium = Math.ceil((finalRate * sumInsured) / 1000);
+                
+                document.getElementById(priceId).innerText = formatNumber(premium);
+
+                if(plan === currentPlan) stickyPrice = premium;
+            }
+        });
+
+        document.getElementById('sticky-price-amount').innerText = stickyPrice > 0 ? formatNumber(stickyPrice) : '-';
+    }
+
+    function actionBuy(event, planName) {
+        event.stopPropagation();
+        if(!document.getElementById(`card-${planName.replace('/','')}`).classList.contains('disabled')) {
+            sendToLine();
+        }
+    }
+
+    function sendToLine() {
+        let age = document.getElementById('age-input').value;
+        let price = document.getElementById('sticky-price-amount').innerText;
+        if(price === '-') { alert("กรุณาเลือกเงื่อนไขให้ถูกต้องก่อนครับ"); return; }
+
+        let msg = `สนใจประกัน ตลอดชีพ ${currentPlan}\nเพศ: ${currentGender==='male'?'ชาย':'หญิง'}\nอายุ: ${age} ปี\nทุนประกัน: ${formatNumber(sumInsured)} บาท\nเบี้ย: ${price} บาท/ปี`;
+        let url = "https://line.me/R/oaMessage/@toifwd/?" + encodeURIComponent(msg);
+        window.open(url, '_blank');
+    }
+
+    window.addEventListener('scroll', () => {
+        let stickyBar = document.getElementById('sticky-bar');
+        if (window.scrollY > 300) { stickyBar.classList.add('show'); } else { stickyBar.classList.remove('show'); }
+    });
+
+    setSum(1000000); // Initial
+    setGender('male');
+
+</script>
+
+</body>
+</html>
